@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="مركز المجالي لطب الأسنان – عمّان، شفا بدران. خدمات تبييض الزوم، قشور البورسلين، زراعة الأسنان، تقويم الأسنان وأكثر."
+    />
+    <title>Almajali Dental Center | مركز المجالي لطب الأسنان</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-trail" id="cursorTrail"></div>
+
+    <!-- LOADER -->
+    <div class="page-loader" id="pageLoader">
+      <div class="loader-inner">
+        <svg
+          class="loader-tooth"
+          viewBox="0 0 100 110"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Soft inner glow fill -->
+          <path
+            d="M20 10
+       C20 10 10 8 8 20
+       C6 30 10 40 16 48
+       L18 72 C18 75 20 78 24 78
+       C28 78 30 75 30 72 L32 58
+       C34 55 36 54 38 54 H62
+       C64 54 66 55 68 58 L70 72
+       C70 75 72 78 76 78 C80 78 82 75 82 72
+       L84 48 C90 40 94 30 92 20
+       C90 8 80 10 80 10
+       C75 6 65 4 50 4
+       C35 4 25 6 20 10Z"
+            fill="rgba(26,140,140,0.06)"
+          />
+
+          <!-- OUTER BODY — gold animated draw-on -->
+          <path
+            d="M20 10
+       C20 10 10 8 8 20
+       C6 30 10 40 16 48
+       L18 72 C18 75 20 78 24 78
+       C28 78 30 75 30 72 L32 58
+       C34 55 36 54 38 54 H62
+       C64 54 66 55 68 58 L70 72
+       C70 75 72 78 76 78 C80 78 82 75 82 72
+       L84 48 C90 40 94 30 92 20
+       C90 8 80 10 80 10
+       C75 6 65 4 50 4
+       C35 4 25 6 20 10Z"
+            stroke="var(--gold)"
+            stroke-width="2.2"
+            stroke-linejoin="round"
+            fill="none"
+            stroke-dasharray="320"
+            stroke-dashoffset="320"
+            class="loader-path"
+          />
+
+          <!-- Crown groove — horizontal wavy line across mid-tooth -->
+          <path
+            d="M24 36 C32 27 40 33 50 30 C60 27 68 27 76 36"
+            stroke="var(--teal)"
+            stroke-width="2"
+            fill="none"
+            stroke-linecap="round"
+            stroke-dasharray="80"
+            stroke-dashoffset="80"
+            class="loader-path-2"
+          />
+
+          <!-- Second smaller groove below — adds realism -->
+          <path
+            d="M30 44 C37 39 44 42 50 41 C56 40 63 39 70 44"
+            stroke="var(--teal)"
+            stroke-width="1.3"
+            fill="none"
+            stroke-linecap="round"
+            stroke-dasharray="60"
+            stroke-dashoffset="60"
+            class="loader-path-2"
+            opacity="0.55"
+          />
+
+          <!-- Root divider line between the two roots -->
+          <line
+            x1="50"
+            y1="54"
+            x2="50"
+            y2="76"
+            stroke="var(--gold)"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-dasharray="24"
+            stroke-dashoffset="24"
+            class="loader-path-2"
+            opacity="0.4"
+          />
+
+          <!-- Shine arc — top-left glare -->
+          <path
+            d="M27 16 C31 12 38 11 44 13"
+            stroke="white"
+            stroke-width="1.8"
+            fill="none"
+            stroke-linecap="round"
+            stroke-dasharray="20"
+            stroke-dashoffset="20"
+            class="loader-path-2"
+            opacity="0.35"
+          />
+
+          <!-- Shine dot -->
+          <circle
+            cx="33"
+            cy="21"
+            r="2.5"
+            fill="none"
+            stroke="var(--teal)"
+            stroke-width="1.4"
+            stroke-dasharray="18"
+            stroke-dashoffset="18"
+            class="loader-path-2"
+            opacity="0.65"
+          />
+        </svg>
+
+        <p class="loader-text">مركز المجالي</p>
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <nav id="navbar">
+      <div class="nav-inner">
+        <a href="#home" class="logo-wrap">
+          <img
+            src="images/logo.png"
+            alt="Almajali Dental Logo"
+            class="logo-img"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+          />
+          <div class="logo-fallback">
+            <div class="logo-icon">
+              <svg viewBox="0 0 40 44" fill="none">
+                <path
+                  d="M20 2C13 2 7 8 7 15c0 4 1.5 7.5 4 10l2 14c.3 1.6 1.7 3 3.5 3h7c1.8 0 3.2-1.4 3.5-3l2-14c2.5-2.5 4-6 4-10C33 8 27 2 20 2z"
+                  stroke="var(--gold)"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <path
+                  d="M14 15c0-3.3 2.7-6 6-6s6 2.7 6 6"
+                  stroke="var(--teal)"
+                  stroke-width="1.5"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-en">Almajali</span>
+              <span class="logo-sub">Dental Center</span>
+            </div>
+          </div>
+        </a>
+
+        <button
+          class="burger"
+          id="burger"
+          aria-label="toggle menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks" role="menubar">
+          <li><a href="#home" role="menuitem">الرئيسية</a></li>
+          <li><a href="#services" role="menuitem">خدماتنا</a></li>
+          <li><a href="#zoom" role="menuitem">تبييض الزوم</a></li>
+          <li><a href="#doctor" role="menuitem">طاقمنا</a></li>
+          <li><a href="#results" role="menuitem">النتائج</a></li>
+          <li>
+            <a href="#contact" class="nav-cta" role="menuitem">احجز موعدك</a>
+          </li>
+        </ul>
+      </div>
+      <div class="nav-progress" id="navProgress"></div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="hero-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-lines"></div>
+        <div class="hero-noise"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-tag animate-in">
+          <span class="tag-dot"></span>
+          شمال عمّان – شفا بدران
+        </div>
+        <h1 class="hero-title animate-in delay-1">
+          ابتسامتك<br />
+          <em>هويّتك</em>
+        </h1>
+        <p class="hero-sub animate-in delay-2">
+          مركز شامل لخدمات طب الأسنان<br />
+          بأحدث التقنيات في عمّان
+        </p>
+        <div class="hero-actions animate-in delay-3">
+          <a href="#contact" class="btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" width="18">
+              <path
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            احجز موعداً
+          </a>
+          <a href="#services" class="btn-ghost">
+            اكتشف خدماتنا
+            <svg viewBox="0 0 24 24" fill="none" width="16">
+              <path
+                d="M19 12H5m7 7l-7-7 7-7"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+        <div class="hero-stats animate-in delay-4">
+          <div class="stat">
+            <div class="stat-number">
+              <span class="stat-n" data-target="500">0</span
+              ><span class="stat-suffix">+</span>
+            </div>
+            <p>حالة ناجحة</p>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <div class="stat-number">
+              <span class="stat-n" data-target="10">0</span
+              ><span class="stat-suffix">+</span>
+            </div>
+            <p>سنوات خبرة</p>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <div class="stat-number">
+              <span class="stat-n" data-target="98">0</span
+              ><span class="stat-suffix">%</span>
+            </div>
+            <p>رضا المرضى</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESKTOP hero visual -->
+      <div class="hero-visual animate-in delay-2">
+        <div class="hero-img-stack">
+          <div class="hero-img-main">
+            <img
+              src="images/beforeandafterinsamepic.png"
+              alt="نتيجة حقيقية مع الدكتور"
+              loading="eager"
+            />
+            <div class="hero-img-shine"></div>
+          </div>
+          <div class="hero-float-card card-top">
+            <svg viewBox="0 0 24 24" fill="none" width="20">
+              <path
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                stroke="var(--teal)"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <div>
+              <strong>تبييض الزوم</strong>
+              <p>8 درجات أفتح</p>
+            </div>
+          </div>
+          <div class="hero-float-card card-bottom">
+            <div class="star-row">★★★★★</div>
+            <p>+500 عميل سعيد</p>
+          </div>
+          <div class="hero-img-accent">
+            <img src="images/toothoncamera.png" alt="دقة عالية" />
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE hero image — only visible on mobile -->
+      <div class="hero-mobile-img animate-in delay-2">
+        <img
+          src="images/mobilehero.png"
+          alt="مركز المجالي لطب الأسنان"
+          loading="eager"
+        />
+      </div>
+
+      <div class="scroll-hint animate-in delay-4">
+        <div class="scroll-mouse">
+          <div class="scroll-wheel"></div>
+        </div>
+        <p>مرّر للأسفل</p>
+      </div>
+    </section>
+
+    <!-- MARQUEE STRIP -->
+    <div class="marquee-strip">
+      <div class="marquee-track">
+        <span>تبييض الزوم</span><span class="ms-dot">✦</span>
+        <span>قشور البورسلين</span><span class="ms-dot">✦</span>
+        <span>زراعة الأسنان</span><span class="ms-dot">✦</span>
+        <span>تقويم شفاف</span><span class="ms-dot">✦</span>
+        <span>طب الأطفال</span><span class="ms-dot">✦</span>
+        <span>ابتسامة هوليوود</span><span class="ms-dot">✦</span>
+        <span>تبييض الزوم</span><span class="ms-dot">✦</span>
+        <span>قشور البورسلين</span><span class="ms-dot">✦</span>
+        <span>زراعة الأسنان</span><span class="ms-dot">✦</span>
+        <span>تقويم شفاف</span><span class="ms-dot">✦</span>
+        <span>طب الأطفال</span><span class="ms-dot">✦</span>
+        <span>ابتسامة هوليوود</span><span class="ms-dot">✦</span>
+      </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section id="services" class="services">
+      <div class="section-header reveal">
+        <span class="sec-tag">خدماتنا</span>
+        <h2>كل ما تحتاجه<br /><em>لابتسامة مثالية</em></h2>
+        <p class="sec-desc">
+          نقدم مجموعة متكاملة من خدمات طب الأسنان التجميلي والعلاجي بأحدث
+          التقنيات
+        </p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card featured reveal" data-delay="0">
+          <div class="sc-img">
+            <img src="images/zoompic.png" alt="تبييض الزوم" />
+            <div class="sc-img-overlay"></div>
+          </div>
+          <div class="sc-content">
+            <div class="sc-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle
+                  cx="24"
+                  cy="20"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M16 34 L18 44 L24 40 L30 44 L32 34"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div class="sc-badge">الأكثر طلباً</div>
+            <h3>تبييض الزوم</h3>
+            <p>
+              تبييض فوري واحترافي بجهاز ZOOM المتطور – نتائج ملحوظة من الجلسة
+              الأولى في أقل من ساعة
+            </p>
+            <a href="#contact" class="sc-link">احجز الآن <span>←</span></a>
+          </div>
+        </div>
+
+        <div class="service-card reveal" data-delay="100">
+          <div class="sc-img">
+            <img src="images/toothgeneralpic.png" alt="التركيبات والقشور" />
+          </div>
+          <div class="sc-content">
+            <div class="sc-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect
+                  x="10"
+                  y="12"
+                  width="28"
+                  height="20"
+                  rx="4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M18 32 L15 40 M30 32 L33 40 M15 40 L33 40"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3>التركيبات والقشور</h3>
+            <p>
+              قشور البورسلين والزيركون لابتسامة هوليوود متكاملة وطبيعية المظهر
+            </p>
+            <a href="#contact" class="sc-link">استشارة مجانية <span>←</span></a>
+          </div>
+        </div>
+
+        <div class="service-card reveal" data-delay="200">
+          <div class="sc-img">
+            <img src="images/panorama.png" alt="زراعة الأسنان" />
+          </div>
+          <div class="sc-content">
+            <div class="sc-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path
+                  d="M24 8 C16 8 10 14 10 22 C10 30 16 36 24 36 C32 36 38 30 38 22 C38 14 32 8 24 8Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M20 22 L23 25 L28 19"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <h3>زراعة الأسنان</h3>
+            <p>حلول دائمة لاستعادة أسنانك بأحدث تقنيات الزراعة الفورية</p>
+            <a href="#contact" class="sc-link">اعرف أكثر <span>←</span></a>
+          </div>
+        </div>
+
+        <div class="service-card reveal" data-delay="300">
+          <div class="sc-img sc-img-icon-only">
+            <div class="sc-icon-large">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path
+                  d="M12 36 C12 28 18 22 26 22 L36 12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M20 36 C20 32 23 28 28 28"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+          </div>
+          <div class="sc-content">
+            <div class="sc-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path
+                  d="M12 36 C12 28 18 22 26 22 L36 12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M20 36 C20 32 23 28 28 28"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h3>تقويم الأسنان</h3>
+            <p>تقويم شفاف وتقليدي لتصحيح انحراف الأسنان بنتائج دقيقة</p>
+            <a href="#contact" class="sc-link">اعرف أكثر <span>←</span></a>
+          </div>
+        </div>
+
+        <div class="service-card reveal" data-delay="400">
+          <div class="sc-img">
+            <img src="images/kids1.png" alt="طب أسنان الأطفال" />
+          </div>
+          <div class="sc-content">
+            <div class="sc-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path
+                  d="M10 24 L20 14 L28 22 L38 12"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="24"
+                  cy="34"
+                  r="6"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+            <h3>طب أسنان الأطفال</h3>
+            <p>بيئة آمنة ومرحة لعلاج أسنان الأطفال بأيدٍ محترفة ومتخصصة</p>
+            <a href="#contact" class="sc-link">اعرف أكثر <span>←</span></a>
+          </div>
+        </div>
+
+        <div class="service-card reveal" data-delay="500">
+          <div class="sc-img sc-img-icon-only">
+            <div class="sc-icon-large">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path
+                  d="M14 16 C14 10 20 6 26 8 C30 4 38 6 38 14 C38 20 32 26 26 30 C20 26 14 22 14 16Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+          </div>
+          <div class="sc-content">
+            <div class="sc-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path
+                  d="M14 16 C14 10 20 6 26 8 C30 4 38 6 38 14 C38 20 32 26 26 30 C20 26 14 22 14 16Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+              </svg>
+            </div>
+            <h3>علاج اللثة</h3>
+            <p>
+              تنظيف عميق وعلاج شامل لصحة اللثة وحماية الأسنان على المدى الطويل
+            </p>
+            <a href="#contact" class="sc-link">اعرف أكثر <span>←</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZOOM FEATURE -->
+    <section id="zoom" class="zoom-feature">
+      <div class="zf-bg-pattern"></div>
+      <div class="zf-left reveal">
+        <span class="sec-tag light">تقنية متطورة</span>
+        <h2>تبييض الزوم<br /><em>فرق يُبان من أول جلسة</em></h2>
+        <ul class="zf-list">
+          <li>
+            <div class="zf-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" width="20">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M12 6v6l4 2"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div>
+              <strong>نتائج سريعة</strong>
+              <p>جلسة واحدة تكفي – أقل من ساعة</p>
+            </div>
+          </li>
+          <li>
+            <div class="zf-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" width="20">
+                <path
+                  d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div>
+              <strong>درجة تفتيح ملحوظة</strong>
+              <p>حتى 8 درجات أفتح في جلسة واحدة</p>
+            </div>
+          </li>
+          <li>
+            <div class="zf-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" width="20">
+                <path
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div>
+              <strong>جلسة مريحة وآمنة</strong>
+              <p>تقنية معتمدة طبياً وآمنة على المينا</p>
+            </div>
+          </li>
+          <li>
+            <div class="zf-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" width="20">
+                <path
+                  d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div>
+              <strong>ابتسامة جاهزة للعيد</strong>
+              <p>لأن العيد مش بس لبس جديد</p>
+            </div>
+          </li>
+        </ul>
+        <a href="#contact" class="btn-primary">احجز تبييض الزوم</a>
+      </div>
+      <div class="zf-right reveal">
+        <div class="zf-img-wrap">
+          <img
+            src="images/zoompic.png"
+            alt="جهاز تبييض الزوم"
+            class="zf-main-img"
+          />
+          <div class="zf-badge-result">
+            <div class="zbr-number">8</div>
+            <div class="zbr-text">درجات<br />أفتح</div>
+          </div>
+        </div>
+        <!-- REMOVED empty before/after placeholder boxes — replaced with a clean info strip -->
+        <div class="zf-info-strip">
+          <div class="zf-info-item">
+            <span class="zf-info-num">60</span>
+            <span class="zf-info-label">دقيقة فقط للجلسة</span>
+          </div>
+          <div class="zf-info-divider"></div>
+          <div class="zf-info-item">
+            <span class="zf-info-num">8</span>
+            <span class="zf-info-label">درجات أفتح مضمونة</span>
+          </div>
+          <div class="zf-info-divider"></div>
+          <div class="zf-info-item">
+            <span class="zf-info-num">1</span>
+            <span class="zf-info-label">جلسة تكفي</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCTOR -->
+    <section id="doctor" class="doctor">
+      <div class="doctor-inner">
+        <div class="doc-img-wrap reveal">
+          <div class="doc-img-frame">
+            <img
+              src="images/docpic.jpeg"
+              alt="Dr. Khaled Almajali"
+              class="doc-img"
+              onerror="this.parentElement.classList.add('img-fallback')"
+            />
+            <div class="doc-img-overlay"></div>
+          </div>
+          <div class="doc-badge-card">
+            <svg viewBox="0 0 24 24" fill="none" width="20">
+              <path
+                d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
+                stroke="var(--teal)"
+                stroke-width="1.5"
+              />
+            </svg>
+            <span>طبيب معتمد</span>
+          </div>
+          <div class="doc-insta-card">
+            <svg viewBox="0 0 24 24" fill="none" width="16">
+              <rect
+                x="2"
+                y="2"
+                width="20"
+                height="20"
+                rx="5"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <circle
+                cx="12"
+                cy="12"
+                r="5"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+            </svg>
+            <span>@dr_khaled.majali</span>
+          </div>
+        </div>
+        <div class="doc-info reveal">
+          <span class="sec-tag">الطاقم الطبي</span>
+          <h2>د. خالد المجالي</h2>
+          <p class="doc-title">طب أسنان تجميلي وترميمي</p>
+          <p class="doc-bio">
+            دكتور خالد المجالي متخصص في طب الأسنان التجميلي والترميمي، يؤمن بأن
+            الابتسامة هي أول انطباع وأقوى أثر. يجمع بين الدقة العلمية والذوق
+            الجمالي ليقدم نتائج تتجاوز توقعاتك.
+          </p>
+          <div class="doc-stats-row">
+            <div class="doc-stat">
+              <span>+500</span>
+              <p>حالة ناجحة</p>
+            </div>
+            <div class="doc-stat">
+              <span>+10</span>
+              <p>سنوات خبرة</p>
+            </div>
+            <div class="doc-stat">
+              <span>98%</span>
+              <p>رضا المرضى</p>
+            </div>
+          </div>
+          <div class="doc-specialties">
+            <span>قشور البورسلين</span>
+            <span>تبييض الزوم</span>
+            <span>الزراعة الفورية</span>
+            <span>الابتسامة الهوليوودية</span>
+          </div>
+          <div class="doc-social">
+            <a
+              href="https://www.instagram.com/dr_khaled.majali"
+              target="_blank"
+              rel="noopener"
+              class="social-btn"
+            >
+              <svg viewBox="0 0 24 24" fill="none" width="18">
+                <rect
+                  x="2"
+                  y="2"
+                  width="20"
+                  height="20"
+                  rx="5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+              </svg>
+              @dr_khaled.majali
+            </a>
+            <a
+              href="https://wa.me/00962797956360"
+              target="_blank"
+              rel="noopener"
+              class="social-btn wa-btn"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+                />
+              </svg>
+              واتساب
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS / BEFORE & AFTER -->
+    <section id="results" class="results">
+      <div class="section-header reveal">
+        <span class="sec-tag">نتائج حقيقية</span>
+        <h2>قبل وبعد –<br /><em>تغيير جذري يعيد الثقة</em></h2>
+        <p class="sec-desc">جميع الصور حقيقية لمرضى مركز المجالي لطب الأسنان</p>
+      </div>
+
+      <div class="results-slider-wrap reveal">
+        <div class="results-slider" id="resultsSlider">
+          <div class="result-slide active">
+            <div class="rs-image-wrap">
+              <img
+                src="images/beforeandafterinsamepic.png"
+                alt="قبل وبعد"
+                class="rs-img"
+              />
+              <div class="rs-labels">
+                <span class="rs-label rs-before">قبل</span>
+                <span class="rs-label rs-after">بعد</span>
+              </div>
+            </div>
+            <p class="rs-caption">ابتسامة هوليوود – قشور البورسلين</p>
+          </div>
+
+          <div class="result-slide">
+            <div class="rs-dual">
+              <div class="rs-half">
+                <span class="rs-label rs-after">بعد</span>
+                <img
+                  src="images/after1.png"
+                  alt="نتيجة تبييض الزوم"
+                  class="rs-half-img-real"
+                />
+              </div>
+            </div>
+            <p class="rs-caption">تبييض الزوم – جلسة واحدة</p>
+          </div>
+
+          <div class="result-slide">
+            <div class="rs-dual">
+              <div class="rs-half">
+                <span class="rs-label rs-after">بعد</span>
+                <img
+                  src="images/after2.png"
+                  alt="نتيجة تركيبات الزيركون"
+                  class="rs-half-img-real"
+                />
+              </div>
+            </div>
+            <p class="rs-caption">تركيبات الزيركون</p>
+          </div>
+
+          <div class="result-slide">
+            <div class="rs-image-wrap">
+              <img src="images/gbt.png" alt="نتيجة تنظيف GBT" class="rs-img" />
+            </div>
+            <p class="rs-caption">تنظيف الأسنان GBT</p>
+          </div>
+        </div>
+
+        <!-- RTL: prev = go back = right side visually; next = go forward = left side visually -->
+        <!-- Arrow icons: prev shows › (right chevron), next shows ‹ (left chevron) in RTL -->
+        <button class="rs-btn rs-prev" id="rsPrev" aria-label="السابق">
+          <svg viewBox="0 0 24 24" fill="none" width="20">
+            <path
+              d="M9 18l6-6-6-6"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <button class="rs-btn rs-next" id="rsNext" aria-label="التالي">
+          <svg viewBox="0 0 24 24" fill="none" width="20">
+            <path
+              d="M15 18l-6-6 6-6"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <div class="rs-dots" id="rsDots"></div>
+      </div>
+
+      <!-- Live Result -->
+      <div class="live-result-banner reveal">
+        <div class="lrb-img-wrap">
+          <img
+            src="images/liveresultgirlseeherresultwithdoctor.png"
+            alt="مريضة ترى نتيجتها مع الدكتور"
+          />
+          <div class="lrb-img-shine"></div>
+        </div>
+        <div class="lrb-content">
+          <span class="sec-tag">لحظة حقيقية</span>
+          <h3>اللحظة التي تغيّر فيها كل شيء</h3>
+          <p>
+            هذه اللحظة التي يرى فيها مريضنا نتيجته لأول مرة – هي اللحظة التي
+            نعمل من أجلها كل يوم.
+          </p>
+          <a href="#contact" class="btn-primary">عيش هذه اللحظة</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+      <div class="section-header reveal">
+        <span class="sec-tag">آراء المرضى</span>
+        <h2><em>ماذا يقولون</em> عنّا</h2>
+      </div>
+      <div class="testi-wrap">
+        <div class="testi-track" id="testiTrack">
+          <div class="testi-card">
+            <div class="tc-top">
+              <div class="tc-avatar">س</div>
+              <div class="stars">★★★★★</div>
+            </div>
+            <p>
+              "تبييض الزوم كان تجربة رائعة، النتيجة من أول جلسة فاقت توقعاتي
+              تماماً. الدكتور خالد محترف ومتميز."
+            </p>
+            <span class="testi-name">— سارة، عمّان</span>
+          </div>
+          <div class="testi-card">
+            <div class="tc-top">
+              <div class="tc-avatar">ل</div>
+              <div class="stars">★★★★★</div>
+            </div>
+            <p>
+              "عملت قشور بورسلين وأنا سعيدة جداً بالنتيجة. المركز نظيف ومجهز
+              بأحدث الأجهزة والفريق ودود."
+            </p>
+            <span class="testi-name">— لمى، شفا بدران</span>
+          </div>
+          <div class="testi-card">
+            <div class="tc-top">
+              <div class="tc-avatar">م</div>
+              <div class="stars">★★★★★</div>
+            </div>
+            <p>
+              "أفضل مركز أسنان في شمال عمّان. الدكتور دقيق ومهتم بأدق التفاصيل.
+              ابتسامتي تغيرت ١٨٠ درجة."
+            </p>
+            <span class="testi-name">— محمد، الرابية</span>
+          </div>
+          <div class="testi-card">
+            <div class="tc-top">
+              <div class="tc-avatar">خ</div>
+              <div class="stars">★★★★★</div>
+            </div>
+            <p>
+              "جربت زراعة الأسنان الفورية وكانت تجربة سلسة ومريحة. النتيجة
+              طبيعية جداً ما يختلف عن الأصلي."
+            </p>
+            <span class="testi-name">— خلود، عمّان</span>
+          </div>
+          <div class="testi-card">
+            <div class="tc-top">
+              <div class="tc-avatar">ر</div>
+              <div class="stars">★★★★★</div>
+            </div>
+            <p>
+              "أخذت ابنتي لعلاج أسنانها وكانت التجربة ممتازة. الدكتور يعامل
+              الأطفال بأسلوب رائع ومريح."
+            </p>
+            <span class="testi-name">— رانيا، عمّان</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-dots" id="testiDots"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+      <div class="section-header reveal">
+        <span class="sec-tag">الأسئلة الشائعة</span>
+        <h2>لديك <em>تساؤل؟</em></h2>
+      </div>
+      <div class="faq-grid reveal">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>كم يستغرق تبييض الزوم؟</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" width="20">
+              <path
+                d="M19 9l-7 7-7-7"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div class="faq-a">
+            <p>
+              جلسة تبييض الزوم تستغرق أقل من ساعة واحدة، وتحصل على نتيجة ملحوظة
+              وفورية من أول جلسة.
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>هل قشور البورسلين آمنة؟</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" width="20">
+              <path
+                d="M19 9l-7 7-7-7"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div class="faq-a">
+            <p>
+              نعم، قشور البورسلين آمنة تماماً وتدوم لسنوات طويلة مع العناية
+              الصحيحة. مواد طبية معتمدة عالمياً.
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>كم تكلفة زراعة الأسنان؟</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" width="20">
+              <path
+                d="M19 9l-7 7-7-7"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div class="faq-a">
+            <p>
+              تختلف التكلفة حسب الحالة والعدد. نقدم استشارة مجانية لتقييم حالتك
+              وتقديم خطة علاجية واضحة مع الأسعار.
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>هل التقويم الشفاف فعّال؟</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" width="20">
+              <path
+                d="M19 9l-7 7-7-7"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div class="faq-a">
+            <p>
+              نعم، التقويم الشفاف فعّال جداً لتصحيح معظم حالات انحراف الأسنان،
+              مع ميزة كونه غير مرئي وسهل الاستخدام.
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>هل يعالج المركز أسنان الأطفال؟</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" width="20">
+              <path
+                d="M19 9l-7 7-7-7"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div class="faq-a">
+            <p>
+              نعم، لدينا قسم متخصص لطب أسنان الأطفال بأجواء مريحة وودية تجعل
+              تجربة الطفل إيجابية وخالية من الخوف.
+            </p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <span>كيف أحجز موعد؟</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" width="20">
+              <path
+                d="M19 9l-7 7-7-7"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div class="faq-a">
+            <p>
+              يمكنك الحجز عبر الاتصال المباشر، واتساب، أو ملء النموذج أدناه.
+              سيتواصل معك فريقنا خلال 24 ساعة.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="contact-inner">
+        <div class="contact-info reveal">
+          <span class="sec-tag light">تواصل معنا</span>
+          <h2>احجز موعدك<br /><em>اليوم</em></h2>
+          <p>فريقنا جاهز للإجابة على جميع استفساراتك وحجز موعدك في أقرب وقت</p>
+          <div class="ci-items">
+            <a href="tel:+00962797956360" class="ci-item">
+              <span class="ci-ico">📞</span>
+              <div>
+                <strong>اتصل بنا</strong>
+                <p>00962797956360</p>
+              </div>
+            </a>
+            <a
+              href="https://wa.me/00962797956360"
+              class="ci-item"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="ci-ico">💬</span>
+              <div>
+                <strong>واتساب</strong>
+                <p>تواصل مباشرة</p>
+              </div>
+            </a>
+            <div class="ci-item">
+              <span class="ci-ico">📍</span>
+              <div>
+                <strong>الموقع</strong>
+                <p>عمّان – شفا بدران، شمال عمّان</p>
+              </div>
+            </div>
+            <a
+              href="https://www.instagram.com/almajali_dental_center"
+              class="ci-item"
+              target="_blank"
+              rel="noopener"
+            >
+              <span class="ci-ico">📸</span>
+              <div>
+                <strong>إنستغرام</strong>
+                <p>@almajali_dental_center</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="contact-form-wrap reveal">
+          <form class="contact-form" id="contactForm" novalidate>
+            <h3>أرسل رسالة</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>الاسم الكامل</label>
+                <input
+                  type="text"
+                  placeholder="اسمك الكريم"
+                  required
+                  autocomplete="name"
+                />
+              </div>
+              <div class="form-group">
+                <label>رقم الجوال</label>
+                <input
+                  type="tel"
+                  placeholder="07xxxxxxxx"
+                  required
+                  autocomplete="tel"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>الخدمة المطلوبة</label>
+              <select required>
+                <option value="" disabled selected>اختر الخدمة</option>
+                <option>تبييض الزوم</option>
+                <option>قشور البورسلين</option>
+                <option>تركيبات الزيركون</option>
+                <option>زراعة الأسنان</option>
+                <option>تقويم الأسنان</option>
+                <option>طب أسنان الأطفال</option>
+                <option>علاج اللثة</option>
+                <option>استشارة عامة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ملاحظات إضافية</label>
+              <textarea rows="3" placeholder="أي معلومات إضافية..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary full-width">
+              <span class="btn-text">إرسال الطلب</span>
+              <svg viewBox="0 0 24 24" fill="none" width="18">
+                <path
+                  d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <p class="form-note">سيتواصل معك فريقنا خلال 24 ساعة</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#home" class="logo-wrap footer-logo">
+            <img
+              src="images/logo.png"
+              alt="Almajali Dental"
+              class="logo-img"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'flex';
+              "
+            />
+            <div class="logo-fallback">
+              <div class="logo-icon">
+                <svg
+                  viewBox="0 0 40 44"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <!-- Soft inner glow fill -->
+                  <path
+                    d="M20 2C13 2 7 8 7 15c0 4 1.5 7.5 4 10l2 14c.3 1.6 1.7 3 3.5 3h7c1.8 0 3.2-1.4 3.5-3l2-14c2.5-2.5 4-6 4-10C33 8 27 2 20 2z"
+                    fill="rgba(26,140,140,0.08)"
+                  />
+
+                  <!-- OUTER BODY — gold stroke -->
+                  <path
+                    d="M20 2C13 2 7 8 7 15c0 4 1.5 7.5 4 10l2 14c.3 1.6 1.7 3 3.5 3h7c1.8 0 3.2-1.4 3.5-3l2-14c2.5-2.5 4-6 4-10C33 8 27 2 20 2z"
+                    stroke="var(--gold)"
+                    stroke-width="1.5"
+                    fill="none"
+                    stroke-linejoin="round"
+                  />
+
+                  <!-- Crown groove — wavy detail line -->
+                  <path
+                    d="M10 18 C13.5 14 17 16 20 15 C23 14 26.5 14 30 18"
+                    stroke="var(--teal)"
+                    stroke-width="1.2"
+                    fill="none"
+                    stroke-linecap="round"
+                    opacity="0.9"
+                  />
+
+                  <!-- Second subtle groove -->
+                  <path
+                    d="M12 22 C15 19 17.5 21 20 20.5 C22.5 20 25 19 28 22"
+                    stroke="var(--teal)"
+                    stroke-width="0.8"
+                    fill="none"
+                    stroke-linecap="round"
+                    opacity="0.45"
+                  />
+
+                  <!-- Crown arc — teal original -->
+                  <path
+                    d="M14 15c0-3.3 2.7-6 6-6s6 2.7 6 6"
+                    stroke="var(--teal)"
+                    stroke-width="1.5"
+                    fill="none"
+                    stroke-linecap="round"
+                  />
+
+                  <!-- Root divider -->
+                  <line
+                    x1="20"
+                    y1="27"
+                    x2="20"
+                    y2="38"
+                    stroke="var(--gold)"
+                    stroke-width="0.8"
+                    stroke-linecap="round"
+                    opacity="0.35"
+                  />
+
+                  <!-- Shine arc — enamel glare -->
+                  <path
+                    d="M12 8 C14 6 17 5.5 19.5 6.5"
+                    stroke="white"
+                    stroke-width="1"
+                    fill="none"
+                    stroke-linecap="round"
+                    opacity="0.25"
+                  />
+
+                  <!-- Shine dot -->
+                  <circle
+                    cx="13"
+                    cy="11"
+                    r="1.2"
+                    fill="var(--teal)"
+                    opacity="0.4"
+                  />
+                </svg>
+              </div>
+              <div class="logo-text">
+                <span class="logo-en">Almajali</span
+                ><span class="logo-sub">Dental Center</span>
+              </div>
+            </div>
+          </a>
+          <p>ابتسامتك هويّتك — مركز المجالي لطب الأسنان، عمّان</p>
+          <div class="footer-social">
+            <a
+              href="https://www.instagram.com/almajali_dental_center"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+            >
+              <svg viewBox="0 0 24 24" fill="none" width="18">
+                <rect
+                  x="2"
+                  y="2"
+                  width="20"
+                  height="20"
+                  rx="5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/00962797956360"
+              target="_blank"
+              rel="noopener"
+              aria-label="WhatsApp"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#services">الخدمات</a></li>
+            <li><a href="#zoom">تبييض الزوم</a></li>
+            <li><a href="#doctor">الطاقم</a></li>
+            <li><a href="#results">النتائج</a></li>
+            <li><a href="#contact">التواصل</a></li>
+          </ul>
+        </div>
+        <div class="footer-services">
+          <h4>خدماتنا</h4>
+          <ul>
+            <li><a href="#contact">تبييض الزوم</a></li>
+            <li><a href="#contact">قشور البورسلين</a></li>
+            <li><a href="#contact">زراعة الأسنان</a></li>
+            <li><a href="#contact">تقويم الأسنان</a></li>
+            <li><a href="#contact">طب الأطفال</a></li>
+            <li><a href="#contact">علاج اللثة</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>تواصل معنا</h4>
+          <p><a href="tel:+00962797956360">📞 00962797956360</a></p>
+          <p>📍 عمّان – شفا بدران</p>
+          <a
+            href="https://wa.me/00962797956360"
+            target="_blank"
+            rel="noopener"
+            class="footer-wa-btn"
+          >
+            تواصل عبر واتساب
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Almajali Dental Center – جميع الحقوق محفوظة</p>
+        <p class="footer-tagline">ابتسامتك هويّتك ✦</p>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a
+      href="https://wa.me/00962797956360"
+      class="wa-float"
+      target="_blank"
+      rel="noopener"
+      aria-label="تواصل عبر واتساب"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" width="28">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+        />
+      </svg>
+      <span class="wa-float-label">تواصل الآن</span>
+    </a>
+
+    <!-- Back to top -->
+    <button class="back-top" id="backTop" aria-label="العودة للأعلى">
+      <svg viewBox="0 0 24 24" fill="none" width="20">
+        <path
+          d="M18 15l-6-6-6 6"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
